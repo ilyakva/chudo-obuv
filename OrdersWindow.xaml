@@ -1,0 +1,55 @@
+<Window x:Class="ChudoObuv.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь — Заказы"
+        Icon="/Resources/app.ico"
+        Width="940" Height="600" MinWidth="760" MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Calibri" FontSize="14"
+        Background="{StaticResource MainBg}">
+    <Grid Margin="20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Заказы" FontSize="26" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+        <DataGrid x:Name="OrdersGrid" Grid.Row="1"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserAddRows="False" CanUserDeleteRows="False"
+                  SelectionMode="Single" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#D0D0D0"
+                  RowHeight="34" Background="{StaticResource MainBg}"
+                  BorderBrush="{StaticResource AccentBrush}"
+                  MouseDoubleClick="OrdersGrid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заказа" Binding="{Binding OrderId, Mode=OneWay}" Width="90"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding DateText, Mode=OneWay}" Width="120"/>
+                <DataGridTextColumn Header="ФИО клиента" Binding="{Binding ClientFio, Mode=OneWay}" Width="*"/>
+                <DataGridTextColumn Header="Позиций" Binding="{Binding ItemsCount, Mode=OneWay}" Width="90"/>
+                <DataGridTextColumn Header="Пар" Binding="{Binding TotalQuantity, Mode=OneWay}" Width="70"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalText, Mode=OneWay}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="2" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="CountText" Grid.Column="0" VerticalAlignment="Center"
+                       Foreground="{StaticResource MutedText}"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Состав заказа" Click="CompositionBtn_Click"/>
+                <Button x:Name="EditBtn" Content="Редактировать" Click="EditBtn_Click"/>
+                <Button Content="Удалить" Click="DeleteBtn_Click"/>
+                <Button Content="Новый заказ" Style="{StaticResource AccentButton}" Click="NewBtn_Click"/>
+                <Button Content="Закрыть" IsCancel="True"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

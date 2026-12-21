@@ -1,0 +1,7 @@
+# Строка подключения к MS SQL Server. Используется первая строка, не начинающаяся с #
+Server=localhost;Database=ChudoObuv;Trusted_Connection=True;TrustServerCertificate=True;
+
+# Другие варианты (раскомментируйте нужный, а строку выше закомментируйте):
+# Server=.\SQLEXPRESS;Database=ChudoObuv;Trusted_Connection=True;TrustServerCertificate=True;
+# Server=(localdb)\MSSQLLocalDB;Database=ChudoObuv;Trusted_Connection=True;TrustServerCertificate=True;
+# Server=localhost;Database=ChudoObuv;User Id=sa;Password=ВАШ_ПАРОЛЬ;TrustServerCertificate=True;

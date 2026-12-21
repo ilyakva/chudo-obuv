@@ -1,0 +1,108 @@
+<Window x:Class="ChudoObuv.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь — Заказ"
+        Icon="/Resources/app.ico"
+        Width="900" Height="640" MinWidth="780" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Calibri" FontSize="14"
+        Background="{StaticResource MainBg}">
+    <Grid Margin="20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderText" Grid.Row="0" Text="Заказ" FontSize="26" FontWeight="SemiBold"
+                   Margin="0,0,0,10"/>
+
+        <!-- Данные заказа: дата и клиент -->
+        <Border Grid.Row="1" Background="{StaticResource AltBg}" Padding="12,10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock Text="Дата заказа" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                    <DatePicker x:Name="DateBox"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                    <TextBlock Text="Фамилия клиента" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                    <TextBox x:Name="LastNameBox" MaxLength="50"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                    <TextBlock Text="Имя клиента" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                    <TextBox x:Name="FirstNameBox" MaxLength="50"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3">
+                    <TextBlock Text="Отчество клиента" FontWeight="SemiBold" Margin="0,0,0,2"/>
+                    <TextBox x:Name="MiddleNameBox" MaxLength="50"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Состав заказа -->
+        <DataGrid x:Name="LinesGrid" Grid.Row="2"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserAddRows="False" CanUserDeleteRows="False"
+                  CanUserReorderColumns="False" CanUserResizeRows="False"
+                  SelectionMode="Single" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#D0D0D0"
+                  RowHeight="38" Background="{StaticResource MainBg}"
+                  BorderBrush="{StaticResource AccentBrush}">
+            <DataGrid.Columns>
+                <!-- индексы колонок используются в OrderWindow.xaml.cs -->
+                <DataGridTextColumn Header="Товар" Binding="{Binding ProductName, Mode=OneWay}" Width="*"/>
+                <DataGridTextColumn Header="Размер" Binding="{Binding SizeText, Mode=OneWay}" Width="80"/>
+                <DataGridTextColumn Header="Цена за пару" Binding="{Binding PriceText, Mode=OneWay}" Width="130"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity, Mode=OneWay}" Width="80"/>
+                <DataGridTemplateColumn Header="Кол-во" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="−" Width="30" Padding="0,2" Margin="4,0" Click="Minus_Click"/>
+                                <TextBlock Text="{Binding Quantity}" Width="32" TextAlignment="Center"
+                                           VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                <Button Content="+" Width="30" Padding="0,2" Margin="4,0" Click="Plus_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding SumText, Mode=OneWay}" Width="140"/>
+                <DataGridTemplateColumn Header="" Width="110">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Удалить" Padding="8,2" Margin="4,0" Click="RemoveLine_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Итог и кнопки -->
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock x:Name="TotalText" FontSize="22" FontWeight="Bold"/>
+                <TextBlock x:Name="ErrorText" Foreground="#B00020" TextWrapping="Wrap" MinHeight="20"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="AddBtn" Content="Добавить позицию" Click="AddBtn_Click"/>
+                <Button x:Name="SaveBtn" Content="Оформить заказ" Style="{StaticResource AccentButton}"
+                        Click="SaveBtn_Click"/>
+                <Button x:Name="CloseBtn" Content="Отмена" IsCancel="True"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

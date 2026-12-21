@@ -1,0 +1,76 @@
+<Window x:Class="ChudoObuv.StatisticsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Чудо Обувь — Статистика заказов"
+        Icon="/Resources/app.ico"
+        Width="960" Height="640" MinWidth="820" MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Calibri" FontSize="14"
+        Background="{StaticResource MainBg}">
+    <Grid Margin="20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Статистика заказов" FontSize="26" FontWeight="SemiBold"
+                   Margin="0,0,0,10"/>
+
+        <!-- Пять показателей -->
+        <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,12">
+            <Border Background="{StaticResource AltBg}" Padding="12,10" Margin="0,0,8,0" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="Количество заказов" Foreground="{StaticResource MutedText}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="CountValue" FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource AltBg}" Padding="12,10" Margin="0,0,8,0" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="Общая выручка" Foreground="{StaticResource MutedText}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="TotalValue" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource AltBg}" Padding="12,10" Margin="0,0,8,0" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="Средняя стоимость заказа" Foreground="{StaticResource MutedText}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="AvgValue" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource AltBg}" Padding="12,10" Margin="0,0,8,0" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="Максимальная стоимость" Foreground="{StaticResource MutedText}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="MaxValue" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource AltBg}" Padding="12,10" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="Минимальная стоимость" Foreground="{StaticResource MutedText}" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="MinValue" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Таблица всех заказов -->
+        <DataGrid x:Name="OrdersGrid" Grid.Row="2"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserAddRows="False" CanUserDeleteRows="False"
+                  SelectionMode="Single" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#D0D0D0"
+                  RowHeight="34" Background="{StaticResource MainBg}"
+                  BorderBrush="{StaticResource AccentBrush}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заказа" Binding="{Binding OrderId, Mode=OneWay}" Width="100"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding DateText, Mode=OneWay}" Width="130"/>
+                <DataGridTextColumn Header="ФИО клиента" Binding="{Binding ClientFio, Mode=OneWay}" Width="*"/>
+                <DataGridTextColumn Header="Итоговая сумма" Binding="{Binding TotalText, Mode=OneWay}" Width="170"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Обновить" Click="RefreshBtn_Click"/>
+            <Button Content="Закрыть" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
