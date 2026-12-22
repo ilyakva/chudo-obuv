@@ -1,0 +1,69 @@
+erDiagram
+    UserRole ||--o{ AppUser : "роль пользователя"
+    Category ||--o{ Subcategory : "содержит"
+    Subcategory ||--o{ Product : "относится"
+    Manufacturer ||--o{ Product : "производит"
+    Product ||--o{ StockItem : "размеры в наличии"
+    ShoeSize ||--o{ StockItem : "размер"
+    Orders ||--|{ OrderItem : "состав заказа"
+    StockItem ||--o{ OrderItem : "заказана"
+
+    UserRole {
+        int RoleId PK
+        nvarchar Name UK
+    }
+    AppUser {
+        int UserId PK
+        nvarchar Login UK
+        nvarchar LastName
+        nvarchar FirstName
+        nvarchar MiddleName
+        int RoleId FK
+    }
+    Category {
+        int CategoryId PK
+        nvarchar Name UK
+    }
+    Subcategory {
+        int SubcategoryId PK
+        int CategoryId FK
+        nvarchar Name
+    }
+    Manufacturer {
+        int ManufacturerId PK
+        nvarchar Name UK
+    }
+    Product {
+        int ProductId PK
+        nvarchar Name
+        int SubcategoryId FK
+        int ManufacturerId FK
+        nvarchar ImageFile
+        nvarchar Composition
+        nvarchar Description
+        decimal Price
+    }
+    ShoeSize {
+        int SizeId PK
+        decimal SizeValue UK
+    }
+    StockItem {
+        int StockItemId PK
+        int ProductId FK
+        int SizeId FK
+        int Quantity
+    }
+    Orders {
+        int OrderId PK
+        date OrderDate
+        nvarchar ClientLastName
+        nvarchar ClientFirstName
+        nvarchar ClientMiddleName
+    }
+    OrderItem {
+        int OrderItemId PK
+        int OrderId FK
+        int StockItemId FK
+        int Quantity
+        decimal UnitPrice
+    }
